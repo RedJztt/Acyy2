@@ -6,16 +6,9 @@
 <meta property="og:image" content="preview.jpg">
 <meta property="og:description" content="Fast, Safe, Professional Valorant Boosting & Coaching (PH)">
 <meta name="theme-color" content="#ff6bcb">
+<linkrel="stylesheet"href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css"/>
+<script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
 
-    
-    
-    
-    
-    
-    
-    
-    
-    
     
     
     
@@ -41,15 +34,6 @@
     
     
     
-    
-    
-    
-    
-    
-    
-    
-    
-    
    <style>
   /* Hide default cursor everywhere */
 /* Hide cursor globally */
@@ -57,6 +41,15 @@
 *::before,
 *::after {
   cursor: none !important;
+}
+.rank.selected, .subdivision.selected {
+  border: 2px solid #ff6bcb;
+  border-radius: 5px;
+}
+
+.rank:hover, .subdivision:hover {
+  transform: scale(1.1);
+  transition: transform 0.2s ease;
 }
 
 
@@ -106,7 +99,71 @@
        
        
        
-       
+      /* Two-Column Contact Layout */
+.contact-columns {
+  display: flex;
+  gap: 50px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.image-column {
+  flex: 1;
+  min-width: 300px;
+  max-width: 400px;
+  position: relative;
+}
+
+.image-column img {
+  width: 100%;
+  border-radius: 20px;
+  transform: translate(0,0);
+  transition: transform 0.1s ease-out;
+  pointer-events: none;
+}
+
+.form-column {
+  flex: 1;
+  min-width: 300px;
+}
+
+/* Service Selector Animation */
+.service-selector {
+  position: relative;
+  cursor: pointer;
+}
+
+.service-options {
+  position: absolute;
+  top: 45px;
+  left: 0;
+  right: 0;
+  background: #222;
+  border-radius: 10px;
+  overflow: hidden;
+  opacity: 0;
+  max-height: 0;
+  transform: translateY(20px);
+  transition: all 0.3s ease;
+  z-index: 10;
+}
+
+.service-options.active {
+  opacity: 1;
+  max-height: 500px;
+  transform: translateY(0);
+}
+
+.service-options div {
+  padding: 10px 15px;
+  border-bottom: 1px solid #444;
+  cursor: pointer;
+}
+
+.service-options div:hover {
+  background: #ff6bcb33;
+}
+ 
        
        
 </style>
@@ -139,7 +196,7 @@
     <div class="hero-content">
       <h1>Acy Karu</h1>
       <p>Fast • Safe • Professional Valorant Boosting & Coaching (PH)</p>
-      <a href="#contact" class="btn highlight">Get Boosted Now</a>
+      <a href="#about" class="btn highlight">Get Boosted Now</a>
     </div>
   </header>
 
@@ -207,7 +264,33 @@
 
 
     
-    
+    <section id="services" class="fade-section">
+  <h2>Services</h2>
+  <div class="services-grid">
+    <div class="card">
+      <h3>Rank Boost</h3>
+      <p>Manual rank climb handled by trusted boosters. Options: per-division or full-rank packages.</p>
+      <ul>
+        <li>Solo Boost</li>
+        <li>Duo Queue</li>
+        <li>Placement Matches</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Coaching</h3>
+      <p>1-on-1 coaching (VOD review, aim training, agent mastery, game sense).</p>
+      <ul>
+        <li>1-hour session</li>
+        <li>Full VOD review</li>
+        <li>Custom training plan</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Proof & Safety</h3>
+      <p>All work is manual. We always share progress screenshots and blur client IDs for privacy.</p>
+    </div>
+  </div>
+</section>
     
     
     
@@ -269,189 +352,238 @@
     
     
     
-<section id="services" class="fade-section">
-  <h2>Services</h2>
-  <div class="services-grid">
-    <div class="card">
-      <h3>Rank Boost</h3>
-      <p>Manual rank climb handled by trusted boosters. Options: per-division or full-rank packages.</p>
-      <ul>
-        <li>Solo Boost</li>
-        <li>Duo Queue</li>
-        <li>Placement Matches</li>
-      </ul>
+
+
+
+    
+    
+
+    
+    
+
+
+    
+    
+    
+<div class="division-container">
+  <div class="division-selection">
+    <!-- Current Division -->
+    <div class="division">
+      <p>Current Division</p>
+      <div class="ranks">
+        <div class="rank selected" data-rank="iron">
+          <img src="icons/iron1.png" alt="IRON I" class="rank-img">
+        </div>
+        <div class="rank" data-rank="bronze">
+          <img src="icons/bronze1.png" alt="BRONZE I" class="rank-img">
+        </div>
+        <div class="rank" data-rank="silver">
+          <img src="icons/silver1.png" alt="SILVER I" class="rank-img">
+        </div>
+        <div class="rank" data-rank="gold">
+          <img src="icons/gold1.png" alt="GOLD I" class="rank-img">
+        </div>
+        <div class="rank" data-rank="platinum">
+          <img src="icons/platinum1.png" alt="PLATINUM I" class="rank-img">
+        </div>
+        <div class="rank" data-rank="diamond">
+          <img src="icons/diamond1.png" alt="DIAMOND I" class="rank-img">
+        </div>
+        <div class="rank" data-rank="ascendant">
+          <img src="icons/ascendant1.png" alt="ASCENDANT I" class="rank-img">
+        </div>
+        <div class="rank" data-rank="immortal">
+          <img src="icons/immortal1.png" alt="IMMORTAL I" class="rank-img">
+        </div>
+      </div>
+
+      <div class="subdivisions">
+        <div class="subdivision selected" data-sub="1">I</div>
+        <div class="subdivision" data-sub="2">II</div>
+        <div class="subdivision" data-sub="3">III</div>
+      </div>
     </div>
-    <div class="card">
-      <h3>Coaching</h3>
-      <p>1-on-1 coaching (VOD review, aim training, agent mastery, game sense).</p>
-      <ul>
-        <li>1-hour session</li>
-        <li>Full VOD review</li>
-        <li>Custom training plan</li>
-      </ul>
-    </div>
-    <div class="card">
-      <h3>Proof & Safety</h3>
-      <p>All work is manual. We always share progress screenshots and blur client IDs for privacy.</p>
+
+    <!-- Desire Division -->
+    <div class="division">
+      <p>Desire Division</p> 
+      <div class="ranks">
+        <div class="rank selected" data-rank="iron">
+          <img src="icons/iron1.png" alt="IRON I" class="rank-img">
+        </div>
+        <div class="rank" data-rank="bronze">
+          <img src="icons/bronze1.png" alt="BRONZE I" class="rank-img">
+        </div>
+        <div class="rank" data-rank="silver">
+          <img src="icons/silver1.png" alt="SILVER I" class="rank-img">
+        </div>
+        <div class="rank" data-rank="gold">
+          <img src="icons/gold1.png" alt="GOLD I" class="rank-img">
+        </div>
+        <div class="rank" data-rank="platinum">
+          <img src="icons/platinum1.png" alt="PLATINUM I" class="rank-img">
+        </div>
+        <div class="rank" data-rank="diamond">
+          <img src="icons/diamond1.png" alt="DIAMOND I" class="rank-img">
+        </div>
+        <div class="rank" data-rank="ascendant">
+          <img src="icons/ascendant1.png" alt="ASCENDANT I" class="rank-img">
+        </div>
+        <div class="rank" data-rank="immortal">
+          <img src="icons/immortal1.png" alt="IMMORTAL I" class="rank-img">
+        </div>
+      </div>
+
+      <div class="subdivisions">
+        <div class="subdivision selected" data-sub="1">I</div>
+        <div class="subdivision" data-sub="2">II</div>
+        <div class="subdivision" data-sub="3">III</div>
+      </div>
     </div>
   </div>
+
+  <!-- Price Display -->
+  <div class="price-display">
+    <p>Estimated Price: ₱<span id="estimated-price">0</span></p>
+  </div>
+</div>
+
+
+      
+    
+    
+    
+<section class="image-divider parallax">
+  <h2>From Iron to Immortal — We’ve Got You.</h2>
 </section>
 
 
-<div class="carousel-container">
-  <div class="carousel" id="proof-carousel">
-    <div class="carousel-item"><img src="proof-iron-silver.jpg" alt="Iron to Silver Boost"></div>
-    <div class="carousel-item"><img src="proof-gold-plat.jpg" alt="Gold to Platinum Boost"></div>
-    <div class="carousel-item"><img src="proof-dia-asc.jpg" alt="Diamond to Ascendant Boost"></div>
-  </div>
-</div>
-
-<div class="carousel-container">
-  <div class="carousel" id="review-carousel">
-    <div class="carousel-item"><img src="review.png" alt="Review 1"></div>
-    <div class="carousel-item"><img src="review2.jpg" alt="Review 2"></div>
-    <div class="carousel-item"><img src="review3.png" alt="Review 3"></div>
-  </div>
-</div>
 
 
     
     
+<div class="contact-container">
 
+  <div class="contact-columns">s
+    
+    <!-- Right Column: Form (now full width) -->
+    <div class="form-column" style="flex: 1; min-width: 300px;">
+      <form id="contact-form">
+        <div class="form-group neon">
+          <input type="text" id="name" placeholder="Your Name" required />
+        </div>
 
-    
-    
-    
-    
-<div class="division-selection">
-  <!-- Current Division -->
-<div class="division">
-  <p>Current Division</p>
-    
-<div class="ranks">
-<div class="rank selected" data-rank="iron">
-<img src="iron1.png" alt="IRON I" class="rank-img">
-</div>
-    <div class="rank" data-rank="bronze">
-<img src="icons/bronze1.png" alt="BRONZE I" class="rank-img">
+        <div class="form-group neon">
+          <input type="text" id="ign" placeholder="IGN (in-game name)" required />
+        </div>
+
+        <!-- Custom Service Selector -->
+        <div class="form-group neon service-selector">
+          <input type="text" id="serviceInput" placeholder="Select Service" readonly />
+          <div class="service-options" id="serviceOptions">
+            <div data-service="Rank Boost">Rank Boost</div>
+            <div data-service="Duo/Party Queue">Duo/Party Queue</div>
+            <div data-service="Coaching">Coaching</div>
+          </div>
+        </div>
+
+        <div class="form-group neon">
+          <input type="text" id="current-rank" placeholder="Current rank (ex: Gold 2)" required />
+        </div>
+
+        <div class="form-group neon">
+          <input type="text" id="goal-rank" placeholder="Goal rank (ex: Platinum 3)" required />
+        </div>
+
+        <div class="form-group neon">
+          <textarea id="notes" placeholder="Notes / Preferred schedule (optional)"></textarea>
+        </div>
+        <button type="submit" class="neon-btn">Send Request</button>
+          
+          
+          
+          
+      </form>
     </div>
-    <div class="rank" data-rank="silver">
-      <img src="icons/silver1.png" alt="SILVER I" class="rank-img">
-    </div>
-<div class="rank" data-rank="gold">
-  <img src="icons/gold1.png" alt="GOLD I" class="rank-img">
-</div>
-<div class="rank" data-rank="platinum">
-  <img src="icons/platinum1.png" alt="PLATINUM I" class="rank-img">
-</div>
-<div class="rank" data-rank="diamond">
-  <img src="icons/diamond1.png" alt="DIAMOND I" class="rank-img">
-</div>
-<div class="rank" data-rank="ascendant">
-  <img src="icons/ascendant1.png" alt="ASCENDANT I" class="rank-img">
-</div>
-<div class="rank" data-rank="immortal">
-  <img src="icons/immortal1.png" alt="IMMORTAL I" class="rank-img">
-</div>
-</div>
-    
-  <div class="subdivisions">
-    <div class="subdivision selected" data-sub="1">I</div>
-    <div class="subdivision" data-sub="2">II</div>
-    <div class="subdivision" data-sub="3">III</div>
+
   </div>
 </div>
 
 
     
     
-<div class="division">
-  <p>Desire Division</p>
-    
-<div class="ranks">
-<div class="rank selected" data-rank="iron">
-<img src="iron1.png" alt="IRON I" class="rank-img">
-</div>
-    <div class="rank" data-rank="bronze">
-<img src="icons/bronze1.png" alt="BRONZE I" class="rank-img">
-    </div>
-    <div class="rank" data-rank="silver">
-      <img src="icons/silver1.png" alt="SILVER I" class="rank-img">
-    </div>
-<div class="rank" data-rank="gold">
-  <img src="icons/gold1.png" alt="GOLD I" class="rank-img">
-</div>
-<div class="rank" data-rank="platinum">
-  <img src="icons/platinum1.png" alt="PLATINUM I" class="rank-img">
-</div>
-<div class="rank" data-rank="diamond">
-  <img src="icons/diamond1.png" alt="DIAMOND I" class="rank-img">
-</div>
-<div class="rank" data-rank="ascendant">
-  <img src="icons/ascendant1.png" alt="ASCENDANT I" class="rank-img">
-</div>
-<div class="rank" data-rank="immortal">
-  <img src="icons/immortal1.png" alt="IMMORTAL I" class="rank-img">
-</div>
-</div>
     
     
     
-  <div class="subdivisions">
-    <div class="subdivision selected" data-sub="1">I</div>
-    <div class="subdivision" data-sub="2">II</div>
-    <div class="subdivision" data-sub="3">III</div>
-  </div>
     
     
-</div>
-</div>
+    
+    
+    
 
-    
-    
-    
-<div class="price-display">
-  <p>Estimated Price: ₱<span id="estimated-price">0</span></p>
-</div>
-
-
-
-
-
-    
-    
-    
-    
-    
-  <section id="contact" class="fade-section">
-    <h2>Book / Contact</h2>
-    <form id="contact-form">
-      <input type="text" id="name" placeholder="Your Name" required />
-      <input type="text" id="ign" placeholder="IGN (in-game name)" required />
-      <select id="service" required>
-        <option value="">Select service</option>
-        <option value="rank-boost">Rank Boost</option>
-        <option value="duo-queue">Duo/Party Queue</option>
-        <option value="coaching">Coaching</option>
-      </select>
-      <input type="text" id="current-rank" placeholder="Current rank (ex: Gold 2)" required />
-      <input type="text" id="goal-rank" placeholder="Goal rank (ex: Platinum 3)" required />
-      <textarea id="notes" placeholder="Notes / Preferred schedule (optional)"></textarea>
-      <button type="submit">Send Request</button>
-      <p class="note">Payment: GCash / Maya. 50% upfront typical.</p>
-    </form>
-
-    <div class="contact-links">
-      <a href="#" id="messenger-link" class="btn-outline">Message on Facebook</a>
-      <a href="#" id="discord-link" class="btn-outline">Join Discord</a>
-    </div>
-  </section>
 
   <footer>
     <p>© 2025 Acy Boost. All rights reserved.</p>
   </footer>
 
-<script>
+    
+    
+    
+    
+  <script>
+  // ===== Service Selector =====
+  const serviceInput = document.getElementById("serviceInput");
+  const serviceOptions = document.getElementById("serviceOptions");
+
+  serviceInput.addEventListener("click", () => {
+    serviceOptions.classList.toggle("active");
+  });
+
+  serviceOptions.querySelectorAll("div").forEach(option => {
+    option.addEventListener("click", () => {
+      serviceInput.value = option.dataset.service;
+      serviceOptions.classList.remove("active");
+    });
+  });
+
+  // Close dropdown when clicking outside
+  document.addEventListener("click", e => {
+    if (!serviceInput.contains(e.target) && !serviceOptions.contains(e.target)) {
+      serviceOptions.classList.remove("active");
+    }
+  });
+</script>
+  
+    
+    
+    
+<script> 
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
     
     
     
@@ -512,41 +644,8 @@ document.addEventListener("mouseup", () => cursor.classList.remove("click"));
 document.querySelectorAll("a, button").forEach(el => {
   el.addEventListener("mouseenter", () => cursor.classList.add("hover"));
   el.addEventListener("mouseleave", () => cursor.classList.remove("hover"));
-});
-
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
+}); 
 </script>
-
 
   <script src="script.js"></script>
 </body>

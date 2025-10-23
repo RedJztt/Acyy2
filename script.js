@@ -1,4 +1,9 @@
+
+
+
+
 document.addEventListener("DOMContentLoaded", () => {
+  // ====== Elements ======
   const loadingScreen = document.getElementById("loading-screen");
   const heroVideo = document.getElementById("heroVideo");
   const fadeSections = document.querySelectorAll(".fade-section");
@@ -6,53 +11,93 @@ document.addEventListener("DOMContentLoaded", () => {
   const messengerLink = document.getElementById("messenger-link");
   const discordLink = document.getElementById("discord-link");
   const priceDisplay = document.getElementById("estimated-price");
+  const divisions = document.querySelectorAll(".division");
+  const navLinks = document.querySelectorAll(".nav-links a");
+  const sections = document.querySelectorAll("section");
+  const guidelineItems = document.querySelectorAll(".guideline-item");
 
+  // ====== Data ======
   const rankOrder = ["iron","bronze","silver","gold","platinum","diamond","ascendant","immortal"];
-
-  // Prices per subdivision
   const rankPrices = {
-    "iron": [35, 35, 35],
-    "bronze": [45, 45, 45],
-    "silver": [55, 55, 55],
-    "gold": [80, 90, 100],
-    "platinum": [120, 130, 140],
-    "diamond": [200, 220, 240],
-    "ascendant": [350, 400, 500],
-    "immortal": [700, 900, 1000]
+    iron: [35,35,35],
+    bronze: [45,45,45],
+    silver: [55,55,55],
+    gold: [80,90,100],
+    platinum: [120,130,140],
+    diamond: [200,220,240],
+    ascendant: [350,400,500],
+    immortal: [700,900,1000]
   };
 
   let currentRank = "iron", currentSub = 1;
   let desiredRank = "iron", desiredSub = 1;
 
-  // Parallax for hero video
-  function parallaxScroll() {
-    const scrollY = window.pageYOffset;
-    if (window.innerWidth >= 768 && heroVideo) {
-      heroVideo.style.transform = `translateY(${scrollY * 0.3}px) scale(1.05)`;
-    } else if (heroVideo) {
-      heroVideo.style.transform = "none";
-    }
-  }
-  window.addEventListener("scroll", parallaxScroll);
-  parallaxScroll();
+  // ====== Functions ======
 
-  // Intersection Observer for fade-in
+  // Fade-in sections
   const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if(entry.isIntersecting) entry.target.classList.add("visible");
-    });
+    entries.forEach(entry => entry.isIntersecting && entry.target.classList.add("visible"));
   }, { threshold: 0.12 });
   fadeSections.forEach(s => observer.observe(s));
 
-  // Social links
-  const fbPage = "https://m.me/yourpageusername"; 
-  const discordInvite = "https://discord.gg/your-invite";
-  messengerLink.href = fbPage;
-  discordLink.href = discordInvite;
-  messengerLink.target = "_blank";
-  discordLink.target = "_blank";
+  // Update price display
+  function calculatePrice() {
+    const getValue = (rank, sub) => rankOrder.indexOf(rank) * 3 + (sub - 1);
+    const currentValue = getValue(currentRank, currentSub);
+    const desiredValue = getValue(desiredRank, desiredSub);
+    if(desiredValue <= currentValue) return priceDisplay.textContent = 0;
 
-  // Form submit
+    let totalPrice = 0;
+    let rankIndex = rankOrder.indexOf(currentRank);
+    let sub = currentSub - 1;
+
+    for(let i = currentValue; i < desiredValue; i++){
+      totalPrice += rankPrices[rankOrder[rankIndex]][sub];
+      sub++;
+      if(sub > 2){ sub = 0; rankIndex++; }
+    }
+    priceDisplay.textContent = totalPrice;
+  }
+
+  // Update rank & subdivision images
+  function setupDivision(division, idx) {
+    const ranks = division.querySelectorAll(".rank");
+    const subs = division.querySelectorAll(".subdivision");
+    let selRank = division.querySelector(".rank.selected")?.dataset.rank || "iron";
+    let selSub = parseInt(division.querySelector(".subdivision.selected")?.dataset.sub) || 1;
+
+    function updateImages() {
+      const selectedRankEl = division.querySelector(`.rank[data-rank="${selRank}"]`);
+      const img = selectedRankEl.querySelector(".rank-img");
+      if(img) img.src = `icons/${selRank}${selSub}.png`;
+      if(img) img.alt = `${selRank.toUpperCase()} ${selSub}`;
+
+      ranks.forEach(r => r.classList.remove("selected"));
+      subs.forEach(s => s.classList.remove("selected"));
+
+      selectedRankEl.classList.add("selected");
+      division.querySelector(`.subdivision[data-sub="${selSub}"]`)?.classList.add("selected");
+
+      if(idx === 0){ currentRank = selRank; currentSub = selSub; }
+      if(idx === 1){ desiredRank = selRank; desiredSub = selSub; }
+
+      calculatePrice();
+    }
+
+    ranks.forEach(rank => rank.addEventListener("click", () => { selRank = rank.dataset.rank; selSub = 1; updateImages(); }));
+    subs.forEach(sub => sub.addEventListener("click", () => { selSub = parseInt(sub.dataset.sub); updateImages(); }));
+
+    updateImages();
+  }
+
+  divisions.forEach(setupDivision);
+
+  // Social links
+  messengerLink.href = "https://m.me/yourpageusername";
+  discordLink.href = "https://discord.gg/your-invite";
+  messengerLink.target = discordLink.target = "_blank";
+
+  // Form submission
   form.addEventListener("submit", e => {
     e.preventDefault();
     const name = document.getElementById("name").value.trim();
@@ -69,236 +114,31 @@ document.addEventListener("DOMContentLoaded", () => {
     form.reset();
   });
 
-  // Carousel setup
-  function setupCarousel(id) {
-    const carousel = document.getElementById(id);
-    if(!carousel) return;
-    const items = carousel.querySelectorAll(".carousel-item");
-    const total = items.length;
-    const angle = 360 / total;
+  // Nav link highlight
+  window.addEventListener("scroll", () => {
+    let current = '';
+    sections.forEach(sec => { if(window.scrollY >= sec.offsetTop - 200) current = sec.getAttribute('id'); });
+    navLinks.forEach(a => { a.classList.remove('active'); if(a.getAttribute('href').includes(current)) a.classList.add('active'); });
+  });
 
-    items.forEach((item, i) => {
-      item.style.transform = `rotateY(${i * angle}deg) translateZ(300px)`;
+  // Loading screen
+  window.addEventListener('load', () => {
+    loadingScreen.style.opacity = 0;
+    setTimeout(() => loadingScreen.style.display = 'none', 600);
+  });
+
+  // GSAP Animations
+  if(typeof gsap !== "undefined"){
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.from(".boost-card", {
+      scrollTrigger: { trigger: ".boost-section", start: "top 80%", end: "bottom 20%", toggleActions: "play none none reverse" },
+      y: 50, opacity: 0, stagger: 0.2, duration: 0.8, ease: "power3.out"
     });
   }
-  setupCarousel("proof-carousel");
-  setupCarousel("review-carousel");
 
-  // Division selection & image update
-  const divisions = document.querySelectorAll('.division');
-
-  function calculatePrice() {
-    const startIndex = rankOrder.indexOf(currentRank);
-    const endIndex = rankOrder.indexOf(desiredRank);
-
-    if(startIndex > endIndex || (startIndex === endIndex && currentSub >= desiredSub)) {
-      priceDisplay.innerText = "0";
-      return;
-    }
-
-    let total = 0;
-
-    for(let i = startIndex; i <= endIndex; i++) {
-      let rank = rankOrder[i];
-
-      if(i === startIndex && i === endIndex) {
-        total += rankPrices[rank].slice(currentSub - 1, desiredSub).reduce((a,b) => a+b, 0);
-      } else if(i === startIndex) {
-        total += rankPrices[rank].slice(currentSub - 1).reduce((a,b) => a+b, 0);
-      } else if(i === endIndex) {
-        total += rankPrices[rank].slice(0, desiredSub).reduce((a,b) => a+b, 0);
-      } else {
-        total += rankPrices[rank].reduce((a,b) => a+b, 0);
-      }
-    }
-
-    priceDisplay.innerText = total;
-  }
-
-  divisions.forEach(division => {
-    const ranks = division.querySelectorAll('.rank');
-    const subs = division.querySelectorAll('.subdivision');
-
-    let selRank = division.querySelector('.rank.selected')?.dataset.rank || "iron";
-    let selSub = parseInt(division.querySelector('.subdivision.selected')?.dataset.sub || "1");
-
-    function updateImage() {
-      const rankDiv = division.querySelector(`.rank[data-rank="${selRank}"]`);
-      if(!rankDiv) return;
-      const img = rankDiv.querySelector('.rank-img');
-      if(img) {
-        img.src = `icons/${selRank}${selSub}.png`;
-        img.alt = `${selRank.toUpperCase()} ${selSub}`;
-      }
-
-      // Update global variables
-      if(division === divisions[0]) { currentRank = selRank; currentSub = selSub; }
-      if(division === divisions[1]) { desiredRank = selRank; desiredSub = selSub; }
-      calculatePrice();
-    }
-
-    ranks.forEach(rank => {
-      rank.addEventListener('click', () => {
-        ranks.forEach(r => r.classList.remove('selected'));
-        rank.classList.add('selected');
-        selRank = rank.dataset.rank;
-        updateImage();
-      });
-    });
-
-    subs.forEach(sub => {
-      sub.addEventListener('click', () => {
-        subs.forEach(s => s.classList.remove('selected'));
-        sub.classList.add('selected');
-        selSub = parseInt(sub.dataset.sub);
-        updateImage();
-      });
-    });
-
-    updateImage();
-  });
-
+  // Guideline fade-in
+  const guidelineObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => { if(entry.isIntersecting) entry.target.classList.add('visible'); });
+  }, { threshold: 0.2 });
+  guidelineItems.forEach(item => guidelineObserver.observe(item));
 });
-
-
-
-
-// highlight nav links while scrolling
-const navLinks = document.querySelectorAll('.nav-links a');
-const sections = document.querySelectorAll('section');
-
-window.addEventListener('scroll', () => {
-  let current = '';
-  sections.forEach(sec => {
-    const top = window.scrollY;
-    if (top >= sec.offsetTop - 200) current = sec.getAttribute('id');
-  });
-  navLinks.forEach(a => {
-    a.classList.remove('active');
-    if (a.getAttribute('href').includes(current)) a.classList.add('active');
-  });
-});
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-window.addEventListener('load', () => {
-  loadingScreen.style.opacity = 0;
-  setTimeout(() => loadingScreen.style.display = 'none', 600);
-});
-
-
-
-
-
-
-
-
-
-// Animate Boost Cards on scroll
-gsap.registerPlugin(ScrollTrigger);
-
-gsap.from(".boost-card", {
-    scrollTrigger: {
-        trigger: ".boost-section",
-        start: "top 80%",
-        end: "bottom 20%",
-        toggleActions: "play none none reverse",
-    },
-    y: 50,
-    opacity: 0,
-    stagger: 0.2,
-    duration: 0.8,
-    ease: "power3.out"
-});
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-// Animate guidelines when visible on scroll
-const guidelineItems = document.querySelectorAll('.guideline-item');
-
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-    }
-  });
-}, { threshold: 0.2 });
-
-guidelineItems.forEach(item => {
-  observer.observe(item);
-});
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
